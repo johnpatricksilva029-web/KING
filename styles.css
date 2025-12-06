@@ -1,0 +1,187 @@
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #111;
+  color: #0ff;
+  overflow-x: hidden;
+}
+
+.fade-in {
+  animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.hero {
+  text-align: center;
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #000, #111);
+}
+
+.hero-title {
+  font-size: 3rem;
+  text-shadow: 0 0 15px #0ff, 0 0 40px #00f;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 20px #0ff; }
+  to   { text-shadow: 0 0 50px #00f; }
+}
+
+.hero-sub { font-size: 1.2rem; }
+
+.brand-buttons { text-align: center; margin: 20px 0; }
+
+.brand-btn {
+  padding: 10px 15px;
+  border: 2px solid #0ff;
+  background: transparent;
+  color: #0ff;
+  border-radius: 8px;
+  margin: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-shadow: 0 0 5px #0ff;
+}
+
+.brand-btn:hover {
+  background: #0ff;
+  color: #111;
+  box-shadow: 0 0 20px #0ff, 0 0 40px #00f inset;
+}
+
+.brand-gif { width: 50px; height: 50px; }
+
+.products-section { text-align: center; padding: 20px; }
+
+.section-title { font-size: 2rem; }
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.product-card {
+  width: 200px;
+  padding: 15px;
+  background: #222;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #0ff, 0 0 20px #00f;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px #0ff, 0 0 60px #00f;
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.floating-swoosh, .floating-adidas {
+  position: fixed;
+  width: 100px;
+  opacity: 0.7;
+  animation: float 4s infinite ease-in-out;
+}
+
+.floating-swoosh { left: 10px; top: 20px; }
+.floating-adidas { right: 10px; bottom: 20px; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-15px); }
+}
+
+.cart-icon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #0ff;
+  color: #111;
+  padding: 12px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 0 15px #0ff;
+}
+
+.cart-popup {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+}
+
+.cart-box {
+  padding: 20px;
+  background: #111;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 0 20px #0ff inset;
+}
+
+.payment-methods img {
+  width: 50px;
+  margin: 5px;
+  transition: 0.3s;
+}
+
+.payment-methods img:hover {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 10px #0ff);
+}
+
+.confirm-btn, .close-btn {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.confirm-btn {
+  background: #0f0;
+  color: #111;
+}
+
+.close-btn {
+  background: #f00;
+  color: #fff;
+}
+
+.random-lightning {
+  position: fixed;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.click-lightning {
+  position: fixed;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #0ff 0%, transparent 70%);
+  border-radius: 50%;
+  animation: clickFlash 0.5s forwards;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes clickFlash {
+  0%   { opacity: 1; transform: scale(0.4) translate(-50%, -50%); }
+  100% { opacity: 0; transform: scale(2) translate(-50%, -50%); }
+}
